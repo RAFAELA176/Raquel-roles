@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detector de Rolê</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="topo">
+
+        <div class="logo">
+            🎭 <span>Detector de Rolê</span>
+        </div>
+
+        <a href="#sobre">Sobre o app</a>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-texto">
+
+            <span class="tag">✨ seu próximo rolê começa aqui</span>
+
+            <h1>
+                Tá sem ideia do que fazer?
+                <span>Deixa com a gente.</span>
+            </h1>
+
+            <p>
+                Conta pra gente sua vibe, sua grana e quem vai com você.
+                A gente encontra um rolê que combina com o seu momento.
+            </p>
+
+        </div>
+
+
+        <!-- CARD DO FORMULÁRIO -->
+
+        <div class="card">
+
+            <div class="card-topo">
+
+                <h2>🎲 Bora descobrir?</h2>
+
+                <p>Preenche rapidinho e deixa o resto com a gente.</p>
+
+            </div>
+
+
+            <!-- ENDEREÇO -->
+
+            <div class="campo">
+
+                <label>📍 De onde você vai sair?</label>
+
+                <input
+                    type="text"
+                    id="endereco"
+                    placeholder="Ex: Rua das Flores, 100"
+                >
+
+                <small>
+                    Pode ser um endereço fictício 😉
+                </small>
+
+            </div>
+
+
+            <!-- DISTÂNCIA -->
+
+            <div class="campo">
+
+                <label>🗺️ Até onde você topa ir?</label>
+
+                <select id="distancia">
+
+                    <option value="">Escolha uma distância</option>
+
+                    <option value="2">Até 2 km</option>
+
+                    <option value="3">Até 3 km</option>
+
+                    <option value="5">Até 5 km</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DINHEIRO -->
+
+            <div class="campo">
+
+                <label>💸 Qual é a sua verba hoje?</label>
+
+                <div class="opcoes">
+
+                    <button
+                        type="button"
+                        class="opcao"
+                        onclick="selecionarValor(20, this)"
+                    >
+                        💰 R$20
+                    </button>
+
+                    <button
+                        type="button"
+                        class="opcao"
+                        onclick="selecionarValor(50, this)"
+                    >
+                        💵 R$50
+                    </button>
+
+                    <button
+                        type="button"
+                        class="opcao"
+                        onclick="selecionarValor(100, this)"
+                    >
+                        💎 R$100
+                    </button>
+
+                </div>
+
+                <input
+                    type="hidden"
+                    id="dinheiro"
+                >
+
+            </div>
+
+
+            <!-- PESSOAS -->
+
+            <div class="campo">
+
+                <label>👯 Quem vai com você?</label>
+
+                <input
+                    type="number"
+                    id="pessoas"
+                    min="1"
+                    placeholder="Ex: 3 pessoas"
+                >
+
+            </div>
+
+
+            <!-- HUMOR -->
+
+            <div class="campo">
+
+                <label>✨ Qual é a sua vibe?</label>
+
+                <div class="vibes">
+
+                    <button
+                        type="button"
+                        class="vibe"
+                        onclick="selecionarHumor('tranquilo', this)"
+                    >
+                        😌<br>
+                        <span>De boa</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="vibe"
+                        onclick="selecionarHumor('animado', this)"
+                    >
+                        🪩<br>
+                        <span>Agitado</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="vibe"
+                        onclick="selecionarHumor('aventura', this)"
+                    >
+                        🤪<br>
+                        <span>Aventura</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="vibe"
+                        onclick="selecionarHumor('calmo', this)"
+                    >
+                        ☕<br>
+                        <span>Relax</span>
+                    </button>
+
+                </div>
+
+                <input
+                    type="hidden"
+                    id="humor"
+                >
+
+            </div>
+
+
+            <button
+                class="btn-rolê"
+                type="button"
+                onclick="encontrarRole()"
+            >
+                ENCONTRAR MEU ROLÊ ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTADO -->
+
+    <section class="resultado-area">
+
+        <div id="resultado"></div>
+
+    </section>
+
+
+    <!-- SOBRE -->
+
+    <section id="sobre" class="sobre">
+
+        <div class="sobre-titulo">
+
+            <span>💜 conhece o app</span>
+
+            <h2>Por trás do rolê</h2>
+
+            <p>
+                Um app feito para transformar aquela clássica pergunta
+                “o que a gente vai fazer hoje?” em uma resposta.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+
+            <div class="info-card">
+
+                <div class="icone">🎭</div>
+
+                <h3>O que é?</h3>
+
+                <p>
+                    O Detector de Rolê é um aplicativo web que cria
+                    sugestões de lazer personalizadas de acordo com
+                    o momento e as preferências do usuário.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">💡</div>
+
+                <h3>Qual problema resolve?</h3>
+
+                <p>
+                    Ajuda quem está sem ideia do que fazer e não quer
+                    perder tempo procurando opções que não combinam
+                    com seu orçamento ou sua vibe.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">👯</div>
+
+                <h3>Para quem é?</h3>
+
+                <p>
+                    Jovens, grupos de amigos e qualquer pessoa que
+                    queira encontrar uma opção de lazer de forma
+                    rápida e personalizada.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">⚙️</div>
+
+                <h3>Como funciona?</h3>
+
+                <p>
+                    O usuário informa sua localização fictícia,
+                    distância, orçamento, quantidade de pessoas
+                    e sua vibe. O sistema cruza essas informações
+                    e escolhe uma sugestão.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">💻</div>
+
+                <h3>Tecnologias</h3>
+
+                <p>
+                    <strong>HTML</strong> para a estrutura,
+                    <strong>CSS</strong> para o visual e
+                    <strong>JavaScript</strong> para toda a lógica
+                    e interação do aplicativo.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">🌦️</div>
+
+                <h3>API utilizada</h3>
+
+                <p>
+                    Utilizamos a <strong>Open-Meteo</strong>,
+                    uma API gratuita de clima. As informações
+                    meteorológicas ajudam o sistema a escolher
+                    opções que combinem com o tempo.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">🔎</div>
+
+                <h3>Outra API pesquisada</h3>
+
+                <p>
+                    A <strong>Google Maps Routes API</strong> foi
+                    pesquisada como uma opção paga para calcular
+                    rotas e distâncias reais.
+                </p>
+
+                <small>
+                    Não utilizada no protótipo.
+                </small>
+
+            </div>
+
+
+            <div class="info-card destaque">
+
+                <div class="icone">🚀</div>
+
+                <h3>Nosso objetivo</h3>
+
+                <p>
+                    Fazer você parar de pensar “não sei o que fazer”
+                    e começar a pensar “bora nesse rolê!”.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <strong>🎭 Detector de Rolê</strong>
+
+        <p>
+            Seu próximo rolê, sem complicação.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
